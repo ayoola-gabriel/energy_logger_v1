@@ -1,0 +1,6 @@
+{
+  "name": "EnergyMeter",
+  "description": "Minimalist PWA for provisioning ESP32 energy meters over Web Bluetooth and monitoring Supabase telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
