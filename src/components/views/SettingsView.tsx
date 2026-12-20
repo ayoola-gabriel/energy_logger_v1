@@ -117,9 +117,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <p className="mt-1 text-sm text-slate-900 dark:text-slate-100 truncate">
               {user?.email ?? 'Signed in'}
             </p>
-            <p className="mt-0.5 text-xs font-mono text-slate-500 dark:text-slate-400 break-all">
-              UID: {user?.id}
-            </p>
+           
           </div>
           <button
             type="button"
@@ -198,7 +196,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <h3 className="text-sm font-medium">Web Bluetooth status</h3>
             <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
               {bleCap.supported
-                ? `Supported in ${bleCap.browserLabel} (secure context verified)`
+                ? `Supported in ${bleCap.browserLabel}`
                 : bleCap.reason}
             </p>
           </div>
@@ -216,9 +214,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <div className="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h3 className="text-sm font-medium">Installable app</h3>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            {/* <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
               Only static shell assets are cached offline; credentials and telemetry stay network-only.
-            </p>
+            </p> */}
           </div>
           <PWAInstallButton />
         </div>
@@ -229,8 +227,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <div>
           <h2 className="text-sm font-semibold">Registered meter profiles</h2>
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-            Update display names. Secret hashes live exclusively in the private server registry and are never queried by this app.
-          </p>
+            Update display names 
+            </p>
         </div>
 
         {devices.length === 0 ? (
