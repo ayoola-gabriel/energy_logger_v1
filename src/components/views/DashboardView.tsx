@@ -106,7 +106,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     className="w-full min-h-[44px] flex items-center gap-2.5 px-3 rounded-lg text-left text-sm text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                   >
                     <Bluetooth className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-                    <span>BLE provisioning</span>
+                    <span>Automatic Registration</span>
                   </button>
                   <button
                     type="button"

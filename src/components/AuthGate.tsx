@@ -119,22 +119,22 @@ export const AuthGate: React.FC<AuthGateProps> = ({theme, onToggleTheme}) => {
             <div className="mt-6 space-y-4">
               <div className="rounded-lg border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/40 p-4 text-sm text-amber-900 dark:text-amber-200">
                 <p className="font-medium">Missing client configuration</p>
-                <p className="mt-1 text-xs leading-relaxed">
+                {/* <p className="mt-1 text-xs leading-relaxed">
                   Add the following public variables to your environment and rebuild. Never place{' '}
                   <span className="font-mono">SUPABASE_SERVICE_ROLE_KEY</span> in client variables.
-                </p>
+                </p> */}
               </div>
-              <pre className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 text-xs font-mono text-slate-800 dark:text-slate-200 overflow-x-auto">
+              {/* <pre className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 text-xs font-mono text-slate-800 dark:text-slate-200 overflow-x-auto">
 {`VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
 VITE_SUPABASE_ANON_KEY=your-anon-or-publishable-key`}
-              </pre>
-              <ol className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400 list-decimal list-inside">
+              </pre> */}
+              {/* <ol className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400 list-decimal list-inside">
                 <li>
                   Expose the <span className="font-mono">energy_monitor</span> schema in Supabase Project Settings → Data API.
                 </li>
                 <li>Apply the SQL migrations in <span className="font-mono">supabase/migrations/</span>.</li>
                 <li>Deploy <span className="font-mono">telemetry-ingest</span> and <span className="font-mono">register-device</span> Edge Functions.</li>
-              </ol>
+              </ol> */}
             </div>
           ) : (
             <>

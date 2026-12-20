@@ -283,12 +283,18 @@ export const AddDeviceModal: React.FC<AddDeviceModalProps> = ({
     try {
       await sessionRef.current.writeSupabaseConfig(cloudUrl, cloudKey);
       setCloudSaved(true);
-      setBleNotice('Cloud settings saved.');
+      setBleNotice('WiFi & Cloud settings saved.');
     } catch (err) {
       setBleError(reportError('BLE.cloud', err, 'Could not save cloud settings.'));
     } finally {
       setBleBusy(false);
     }
+  };
+
+  const writeWifiAndCloudandNext = async () => {
+    await handleWriteWifi();
+    await handleWriteCloud();
+    setBleStep('time');
   };
 
   const handleWriteTimeSync = async () => {
@@ -412,7 +418,7 @@ export const AddDeviceModal: React.FC<AddDeviceModalProps> = ({
               }`}
             >
               <Bluetooth className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>BLE provisioning</span>
+              <span>Automatic</span>
             </button>
             <button
               type="button"
@@ -451,7 +457,7 @@ export const AddDeviceModal: React.FC<AddDeviceModalProps> = ({
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                   {bleCapability.blockedByPolicy
                     ? 'Your browser supports Web Bluetooth, but embedded preview frames disallow hardware access. Open the app URL directly in Chrome or Edge to pair with your ESP32.'
-                    : 'For direct BLE provisioning, open EnergyMeter over HTTPS (or localhost) in Chrome or Microsoft Edge on desktop or Android. Otherwise, register a pre-provisioned meter manually below.'}
+                    : 'For automatic provisioning, open EnergyMeter over HTTPS (or localhost) in Chrome or Microsoft Edge on desktop or Android. Otherwise, register a pre-provisioned meter manually below.'}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-2">
                   {bleCapability.blockedByPolicy && (
@@ -480,7 +486,7 @@ export const AddDeviceModal: React.FC<AddDeviceModalProps> = ({
                   {[
                     {id: 'connect', label: '1. Pair'},
                     {id: 'auth', label: '2. Auth'},
-                    {id: 'network', label: '3. Wi-Fi & Cloud'},
+                    {id: 'network', label: '3. Wi-Fi'},
                     {id: 'time', label: '4. Time'},
                   ].map((item) => {
                     const order = ['connect', 'auth', 'network', 'time', 'done'];
@@ -566,11 +572,11 @@ export const AddDeviceModal: React.FC<AddDeviceModalProps> = ({
                 {bleStep === 'connect' && (
                   <div className="space-y-4">
                     <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Power on your ESP32 meter and keep it nearby. When prompted by your OS, enter the 6-digit pairing passkey printed on the meter&apos;s serial console.
+                      Power on the meter and keep it nearby. When prompted by your OS, enter the 6-digit pairing passkey printed on the meter&apos;s LCD.
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                    {/* <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                       Tip: disconnect nRF Connect or any other Bluetooth app first (the ESP32 stops advertising while connected). HTTPS protects this web page and Supabase requests, while BLE encryption comes from the ESP32&apos;s LE Secure Connections bonding flow.
-                    </p>
+                    </p> */}
                     <button
                       type="button"
                       disabled={bleBusy}
@@ -586,19 +592,19 @@ export const AddDeviceModal: React.FC<AddDeviceModalProps> = ({
                       onClick={() => void handleScanAndPair(true)}
                       className="w-full min-h-[40px] rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors cursor-pointer"
                     >
-                      Device not listed? Show all nearby BLE devices
+                      Device not listed? Show all nearby devices
                     </button>
                   </div>
                 )}
 
                 {bleStep === 'auth' && deviceInfo && (
                   <form onSubmit={handleProvisionAuth} className="space-y-4">
-                    <div className="flex items-start gap-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-3 text-xs text-slate-600 dark:text-slate-300">
+                    {/* <div className="flex items-start gap-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-3 text-xs text-slate-600 dark:text-slate-300">
                       <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
                       <span>
                         A fresh 32-byte random secret will be generated in memory, written over encrypted BLE to this meter, and hashed with SHA-256. Only the hash is sent to Supabase—never the raw secret.
                       </span>
-                    </div>
+                    </div> */}
 
                     <div>
                       <label htmlFor="ble-display-name" className="block text-sm font-medium">
@@ -621,7 +627,7 @@ export const AddDeviceModal: React.FC<AddDeviceModalProps> = ({
                         disabled={bleBusy || !connected}
                         className="flex-1 min-h-[44px] rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-sm font-medium transition-colors cursor-pointer"
                       >
-                        {bleBusy ? 'Provisioning secret…' : 'Generate secret & register'}
+                        {bleBusy ? 'Provisioning secret…' : 'Register & Next'}
                       </button>
                       {!connected && (
                         <button
@@ -679,16 +685,17 @@ export const AddDeviceModal: React.FC<AddDeviceModalProps> = ({
                           />
                         </div>
                       </div>
-                      <button
+                      {/* <button
                         type="button"
                         disabled={bleBusy || !connected}
                         onClick={() => void handleWriteWifi()}
                         className="min-h-[40px] px-4 rounded-lg border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 cursor-pointer"
                       >
                         Write Wi-Fi to meter
-                      </button>
+                      </button> */}
                     </div>
 
+{/* 
                     <div className="space-y-3">
                       <div className="flex items-center gap-2 text-sm font-medium">
                         <Cloud className="w-4 h-4 text-slate-500" aria-hidden="true" />
@@ -735,12 +742,12 @@ export const AddDeviceModal: React.FC<AddDeviceModalProps> = ({
                       >
                         Write Supabase config to meter
                       </button>
-                    </div>
+                    </div> */}
 
                     <div className="flex items-center justify-between gap-3 pt-2">
                       <button
                         type="button"
-                        onClick={() => setBleStep('time')}
+                        onClick={() => writeWifiAndCloudandNext()}
                         className="ml-auto min-h-[44px] px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium cursor-pointer"
                       >
                         Continue to Time Sync
@@ -808,7 +815,7 @@ export const AddDeviceModal: React.FC<AddDeviceModalProps> = ({
                         <p className="text-base font-semibold">Provisioning finished</p>
                         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                           {authDone
-                            ? `${deviceInfo?.deviceId ?? 'Meter'} is registered to your account and the transient secret has been cleared from browser memory.`
+                            ? `${deviceInfo?.deviceId ?? 'Meter'} is registered to your account.`
                             : 'Disconnected cleanly from the meter.'}
                         </p>
                       </div>
@@ -826,9 +833,9 @@ export const AddDeviceModal: React.FC<AddDeviceModalProps> = ({
             )
           ) : (
             <form onSubmit={handleManualSubmit} className="space-y-4">
-              <div className="rounded-lg border border-amber-200 dark:border-amber-900/70 bg-amber-50 dark:bg-amber-950/40 p-3.5 text-xs text-amber-900 dark:text-amber-100 leading-relaxed">
+              {/* <div className="rounded-lg border border-amber-200 dark:border-amber-900/70 bg-amber-50 dark:bg-amber-950/40 p-3.5 text-xs text-amber-900 dark:text-amber-100 leading-relaxed">
                 Manual registration does <strong>not</strong> write the secret to your ESP32. The exact same secret must already be provisioned on that meter. Only its SHA-256 hash is sent to Supabase.
-              </div>
+              </div> */}
 
               {manualError && (
                 <div
@@ -881,7 +888,7 @@ export const AddDeviceModal: React.FC<AddDeviceModalProps> = ({
                     spellCheck={false}
                     value={manualSecret}
                     onChange={(e) => setManualSecret(e.target.value)}
-                    placeholder="Pre-provisioned meter secret"
+                    placeholder="Meter secret key"
                     className="block w-full min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 pl-3.5 pr-12 py-2 text-sm font-mono"
                   />
                   <button

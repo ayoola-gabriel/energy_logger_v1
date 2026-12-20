@@ -146,9 +146,9 @@ export const SummaryView: React.FC<SummaryViewProps> = ({hasDevices}) => {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">Summary</h1>
-          <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
+          {/* <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
             Interval energy computed server-side from cumulative counter deltas (reset &amp; rollover safe)
-          </p>
+          </p> */}
         </div>
         <button
           type="button"
